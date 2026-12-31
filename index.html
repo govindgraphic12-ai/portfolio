@@ -1,862 +1,170 @@
-index.html
-100%
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Govind Graphics | Packaging &amp; Footwear Box Studio</title>
-
-    <!-- TYPOGRAPHY: Bebas Neue / Oswald + Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <style>
-        /* =========================================================================
-           SMOKED-GLASS COBALT & IRIDESCENT CYAN-VIOLET GLASSMORPHISM THEME
-           (Matched to Govind Graphics Glassmorphism Logo)
-           ========================================================================= */
-        :root {
-            --cyan-bright: #00d2e6;
-            --cyan-mid: #008ca8;
-            --teal-deep: #024359;
-            --cobalt-navy: #031c2e;
-            --violet-tint: rgba(116, 128, 255, 0.22);
-            --glass-surface: rgba(255, 255, 255, 0.09);
-            --glass-surface-hover: rgba(255, 255, 255, 0.16);
-            --glass-smoked: rgba(8, 28, 44, 0.56);
-            --glass-rim: rgba(255, 255, 255, 0.42);
-            --font-display: 'Bebas Neue', 'Oswald', sans-serif;
-            --font-subdisplay: 'Oswald', sans-serif;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(145deg, #009cb8 0%, #006680 30%, #033348 68%, #021826 100%);
-            background-attachment: fixed;
-            color: #ffffff;
-            font-family: var(--font-sans);
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        .display-heading {
-            font-family: var(--font-display);
-            letter-spacing: 0.04em;
-        }
-
-        .subdisplay-heading {
-            font-family: var(--font-subdisplay);
-            letter-spacing: 0.03em;
-        }
-
-        /* Ambient Radial Light Glows */
-        .ambient-glow {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(115px);
-            z-index: -1;
-            pointer-events: none;
-            animation: pulseGlow 14s infinite alternate ease-in-out;
-        }
-
-        .glow-top-left {
-            width: 520px;
-            height: 520px;
-            background: radial-gradient(circle, rgba(0, 224, 245, 0.34), transparent 70%);
-            top: -150px;
-            left: -120px;
-        }
-
-        .glow-bottom-right {
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(circle, rgba(84, 104, 255, 0.25), transparent 70%);
-            bottom: -140px;
-            right: -120px;
-            animation-delay: -6s;
-        }
-
-        .glow-center {
-            width: 420px;
-            height: 420px;
-            background: radial-gradient(circle, rgba(0, 210, 230, 0.18), transparent 70%);
-            top: 40%;
-            left: 44%;
-        }
-
-        @keyframes pulseGlow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(24px, 32px) scale(1.06); }
-        }
-
-        /* Smoked-Glass Header (Matched to selected logo bar) */
-        .smoked-glass-header {
-            background: linear-gradient(90deg, rgba(16, 46, 66, 0.72) 0%, rgba(10, 34, 52, 0.68) 100%);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 12px 38px rgba(1, 16, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-
-        /* Stacked Glass Logo Badge (Left-side icon frame from your chosen design) */
-        .logo-glass-badge {
-            position: relative;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(6, 32, 50, 0.58) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 10px 28px rgba(0, 12, 22, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 18px rgba(0, 210, 230, 0.22);
-            transition: all 0.3s ease;
-        }
-
-        .logo-glass-badge::before {
-            content: "";
-            position: absolute;
-            inset: 2px -6px -4px -5px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            z-index: -1;
-            transform: scale(0.92);
-        }
-
-        .logo-glass-badge:hover {
-            border-color: #7ef7ff;
-            box-shadow: 0 14px 32px rgba(0, 12, 22, 0.6), 0 0 24px rgba(0, 225, 255, 0.4);
-        }
-
-        /* Glass Frames & Cards */
-        .cyan-glass-frame {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(6, 28, 44, 0.32) 100%);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1.5px solid var(--glass-rim);
-            box-shadow: 0 26px 64px rgba(1, 18, 28, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-        }
-
-        .cyan-glass-card {
-            background: var(--glass-surface);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(255, 255, 255, 0.32);
-            box-shadow: 0 16px 38px rgba(2, 22, 36, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .cyan-glass-card:hover {
-            background: var(--glass-surface-hover);
-            border-color: rgba(145, 248, 255, 0.85);
-            transform: translateY(-6px);
-            box-shadow: 0 24px 48px rgba(1, 16, 28, 0.52), 0 0 24px rgba(0, 210, 230, 0.16);
-        }
-
-        /* Buttons */
-        .white-pill-btn {
-            background: linear-gradient(135deg, #ffffff 0%, #dcfaff 100%);
-            color: #03354a;
-            font-weight: 700;
-            border: 1.5px solid #ffffff;
-            box-shadow: 0 10px 26px rgba(1, 20, 32, 0.35);
-            transition: all 0.25s ease;
-        }
-
-        .white-pill-btn:hover {
-            background: #e6fcff;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 32px rgba(0, 210, 230, 0.28);
-        }
-
-        .outline-pill-btn {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
-            color: #ffffff;
-            font-weight: 600;
-            transition: all 0.25s ease;
-        }
-
-        .outline-pill-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
-            border-color: #ffffff;
-        }
-
-        .circle-arrow-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 8px 20px rgba(2, 24, 38, 0.32);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease;
-        }
-
-        .circle-arrow-btn:hover {
-            background: #ffffff;
-            color: #03354a;
-            transform: scale(1.06);
-        }
-
-        /* Category Filter Pills */
-        .cat-pill {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid rgba(255, 255, 255, 0.32);
-            color: #ffffff;
-            transition: all 0.25s ease;
-        }
-
-        .cat-pill:hover {
-            background: rgba(255, 255, 255, 0.20);
-            border-color: #ffffff;
-        }
-
-        .cat-pill.active {
-            background: #ffffff;
-            color: #03354a;
-            border-color: #ffffff;
-            box-shadow: 0 8px 22px rgba(0, 210, 230, 0.25);
-        }
-
-        .watermark-text {
-            font-family: var(--font-display);
-            font-size: clamp(4.8rem, 15vw, 12.5rem);
-            line-height: 0.86;
-            color: rgba(255, 255, 255, 0.08);
-            user-select: none;
-            pointer-events: none;
-            letter-spacing: 0.04em;
-        }
-
-        /* Interactive 3D Packaging Box */
-        .scene-3d {
-            width: 240px;
-            height: 220px;
-            perspective: 950px;
-            margin: 0 auto;
-            cursor: grab;
-        }
-
-        .scene-3d:active { cursor: grabbing; }
-
-        .box-3d {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transform: rotateX(-18deg) rotateY(-34deg);
-            transition: transform 0.08s ease-out;
-        }
-
-        .box-3d.auto-spin {
-            animation: spinCyanBox 18s infinite linear;
-        }
-
-        @keyframes spinCyanBox {
-            0% { transform: rotateX(-18deg) rotateY(0deg); }
-            100% { transform: rotateX(-18deg) rotateY(360deg); }
-        }
-
-        .box-face {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(4, 48, 68, 0.72));
-            backdrop-filter: blur(10px);
-            border: 1.5px solid rgba(168, 249, 255, 0.78);
-            box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.16), 0 10px 25px rgba(2, 20, 32, 0.35);
-            backface-visibility: visible;
-            user-select: none;
-        }
-
-        .face-front { width: 206px; height: 114px; left: 17px; top: 53px; transform: rotateY(0deg) translateZ(69px); }
-        .face-back { width: 206px; height: 114px; left: 17px; top: 53px; transform: rotateY(180deg) translateZ(69px); }
-        .face-right {
-            width: 138px; height: 114px; left: 51px; top: 53px; transform: rotateY(90deg) translateZ(103px);
-            background: linear-gradient(145deg, rgba(0, 210, 230, 0.32), rgba(4, 34, 52, 0.82));
-        }
-        .face-left {
-            width: 138px; height: 114px; left: 51px; top: 53px; transform: rotateY(-90deg) translateZ(103px);
-            background: linear-gradient(145deg, rgba(124, 134, 255, 0.28), rgba(4, 34, 52, 0.82));
-        }
-        .face-top {
-            width: 206px; height: 138px; left: 17px; top: 41px; transform: rotateX(90deg) translateZ(57px);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(0, 140, 168, 0.55));
-        }
-        .face-bottom {
-            width: 206px; height: 138px; left: 17px; top: 41px; transform: rotateX(-90deg) translateZ(57px);
-            border-style: dashed; border-color: #aef7ff;
-        }
-
-        input[type="range"].cyan-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(255, 255, 255, 0.28);
-            height: 3px;
-            border-radius: 999px;
-        }
-
-        input[type="range"].cyan-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid #00a2c2;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(130, 245, 255, 0.9);
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
-</head>
-<body class="antialiased selection:bg-white selection:text-[#03354a]">
-
-    <!-- Ambient Glows -->
-    <div class="ambient-glow glow-top-left"></div>
-    <div class="ambient-glow glow-bottom-right"></div>
-    <div class="ambient-glow glow-center"></div>
-
-    <!-- =========================================================================
-         1. SMOKED-GLASS TOP NAVIGATION BAR (Matched to Selected Logo Design)
-         ========================================================================= -->
-    <header class="smoked-glass-header sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-
-            <!-- Stacked Smoked-Glass GD Logo + Wordmark -->
-            <a href="#" class="flex items-center gap-3.5 group shrink-0">
-                <div class="logo-glass-badge w-12 h-12 rounded-2xl flex items-center justify-center p-1.5 overflow-hidden">
-                    <!--
-                        अपनी logo.png इमेज लगाने के लिए:
-                        1. अपनी चुनी हुई लोगो इमेज को 'logo.png' नाम से GitHub repo में उसी फ़ोल्डर में अपलोड करें जहाँ index.html है।
-                        2. अगर logo.png मौजूद नहीं होगी, तो नीचे दिया गया crisp cyan-violet SVG GD logo अपने-आप दिखेगा।
-                    -->
-                    <img src="logo.png" alt="Govind Graphics Logo" class="w-full h-full object-contain"
-                         onerror="this.style.display='none'; document.getElementById('gdSvgFallback').classList.remove('hidden');">
-                    <svg id="gdSvgFallback" class="hidden w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="gdIridescent" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#3df5ff"/>
-                                <stop offset="55%" stop-color="#00b7e6"/>
-                                <stop offset="100%" stop-color="#7c8cff"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M44 26C31 26 21 36 21 50C21 64 31 74 45 74C54 74 60 69 62 62L46 62V52H68V55C68 70 57 82 42 82C25 82 12 68 12 50C12 32 26 18 44 18C52 18 59 21 64 26L56 33C53 29 49 26 44 26Z" fill="url(#gdIridescent)"/>
-                        <path d="M58 26C73 26 84 36 84 50C84 64 73 74 58 74H52V66H58C68 66 75 59 75 50C75 41 68 34 58 34H52V26H58Z" fill="url(#gdIridescent)" fill-opacity="0.9"/>
-                        <path d="M36 72L66 36L72 41L42 77L33 80L36 72Z" fill="#e6fcff"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="display-heading text-2xl sm:text-3xl text-white block leading-none tracking-wider drop-shadow-sm">GOVIND GRAPHICS</span>
-                    <span class="text-[10px] uppercase tracking-[0.20em] text-cyan-100/90 block mt-0.5">Packaging &amp; Footwear Box Studio</span>
-                </div>
-            </a>
-
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-widest text-white/90">
-                <a href="#" class="hover:text-cyan-200 hover:underline underline-offset-8 transition-colors">HOME</a>
-                <button onclick="jumpToCategory('all')" class="hover:text-cyan-200 hover:underline underline-offset-8 cursor-pointer transition-colors">PORTFOLIO</button>
-                <button onclick="jumpToCategory('crash-lock')" class="hover:text-cyan-200 hover:underline underline-offset-8 cursor-pointer transition-colors">CRASH-LOCK</button>
-                <button onclick="jumpToCategory('footwear')" class="hover:text-cyan-200 hover:underline underline-offset-8 cursor-pointer transition-colors">FOOTWEAR</button>
-                <a href="#contact" class="hover:text-cyan-200 hover:underline underline-offset-8 transition-colors">CONTACT</a>
-            </nav>
-
-            <!-- Search Bar + Get Quote Pill CTA -->
-            <div class="hidden md:flex items-center gap-3">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass text-xs text-white/75 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchInput" oninput="searchPortfolio(this.value)" placeholder="Search box style..." class="bg-white/10 border border-white/35 rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder-white/70 focus:outline-none focus:border-cyan-200 focus:bg-white/15 w-44 transition-all">
-                </div>
-                <a href="#contact" class="white-pill-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider inline-flex items-center gap-2">
-                    <span>GET QUOTE</span>
-                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                </a>
-            </div>
-
-            <!-- Mobile Hamburger Button -->
-            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden circle-arrow-btn text-white" aria-label="Toggle Menu">
-                <i class="fa-solid fa-bars text-sm"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Slide-Down Menu -->
-        <div id="mobileMenu" class="hidden md:hidden px-5 pt-3 pb-6 space-y-3 border-t border-white/20 bg-[#052236]/95 backdrop-blur-2xl">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass text-xs text-white/75 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" oninput="searchPortfolio(this.value)" placeholder="Search box style..." class="w-full bg-white/10 border border-white/35 rounded-full pl-9 pr-4 py-2.5 text-xs text-white placeholder-white/70 focus:outline-none focus:border-cyan-200">
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-xs font-bold uppercase tracking-wider">
-                <button onclick="jumpToCategory('all'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-left">All Boxes</button>
-                <button onclick="jumpToCategory('crash-lock'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-left">Crash-Lock</button>
-                <button onclick="jumpToCategory('tuck-end'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-left">Tuck-End</button>
-                <button onclick="jumpToCategory('corrugated'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-left">Corrugated</button>
-                <button onclick="jumpToCategory('footwear'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-left col-span-2">Footwear Boxes</button>
-            </div>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block w-full white-pill-btn py-3 rounded-full text-center text-xs uppercase tracking-wider">
-                GET QUOTE
-            </a>
-        </div>
-    </header>
-
-    <!-- =========================================================================
-         2. HERO SHOWCASE FRAME
-         ========================================================================= -->
-    <section class="pt-7 pb-12 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="cyan-glass-frame rounded-[34px] sm:rounded-[44px] p-6 sm:p-10 lg:p-14 relative overflow-hidden">
-
-                <!-- Watermark Typography -->
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none overflow-hidden">
-                    <span class="watermark-text">GOVIND</span>
-                    <span class="watermark-text -mt-2 sm:-mt-5">GRAPHICS</span>
-                </div>
-
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-                    <!-- Left Column -->
-                    <div class="lg:col-span-7 text-center lg:text-left space-y-5">
-                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/40 text-xs font-semibold tracking-wider uppercase">
-                            <span class="w-2 h-2 rounded-full bg-cyan-300 animate-pulse"></span>
-                            <span>CAD DIE-LINES • OFFSET &amp; CORRUGATED</span>
-                        </div>
-
-                        <h1 class="display-heading text-5xl sm:text-6xl lg:text-7xl text-white leading-[0.95] drop-shadow-sm">
-                            STRUCTURAL PACKAGING &amp; FOOTWEAR BOXES
-                        </h1>
-
-                        <p class="text-sm sm:text-base text-cyan-50/90 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                            Precision retail cartons, <strong>Crash-Lock Bottom</strong> boxes, <strong>Tuck-End</strong> mono-cartons, <strong>5-Ply Corrugated</strong> master shippers, and custom litho-laminated <strong>Footwear packaging</strong> engineered for flawless press production.
-                        </p>
-
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                            <a href="#portfolio" class="white-pill-btn px-8 py-3.5 rounded-full text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-3">
-                                <span>EXPLORE BOX DESIGNS</span>
-                                <i class="fa-solid fa-chevron-right text-xs"></i>
-                            </a>
-                            <a href="#contact" class="outline-pill-btn px-7 py-3.5 rounded-full text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2.5">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>REQUEST DIE-LINE</span>
-                            </a>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/25 max-w-md mx-auto lg:mx-0">
-                            <div>
-                                <div class="text-[10px] uppercase tracking-widest text-cyan-100/85">TOLERANCE</div>
-                                <div class="display-heading text-2xl sm:text-3xl text-white mt-0.5">± 0.1 MM</div>
-                            </div>
-                            <div>
-                                <div class="text-[10px] uppercase tracking-widest text-cyan-100/85">PRINT SPEC</div>
-                                <div class="display-heading text-2xl sm:text-3xl text-white mt-0.5">300 DPI CMYK</div>
-                            </div>
-                            <div>
-                                <div class="text-[10px] uppercase tracking-widest text-cyan-100/85">STANDARDS</div>
-                                <div class="display-heading text-2xl sm:text-3xl text-white mt-0.5">ECMA / FEFCO</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Interactive 3D Packaging Box -->
-                    <div class="lg:col-span-5">
-                        <div class="cyan-glass-card rounded-[30px] p-6 relative">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/12 border border-white/35">
-                                    360° BOX VIEWER
-                                </span>
-                                <button id="toggleSpinBtn" class="outline-pill-btn px-3.5 py-1 rounded-full text-[11px] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
-                                    <i class="fa-solid fa-rotate text-[10px]"></i>
-                                    <span id="spinLabel">AUTO-SPIN</span>
-                                </button>
-                            </div>
-
-                            <div class="py-5 flex items-center justify-center">
-                                <div class="scene-3d" id="boxScene" title="Drag or use slider to rotate 3D box">
-                                    <div class="box-3d auto-spin" id="packagingBox3D">
-                                        <div class="box-face face-front rounded-sm">
-                                            <span class="text-[9px] tracking-[0.22em] uppercase text-cyan-100 font-bold">GOVIND GRAPHICS</span>
-                                            <span class="display-heading text-xl text-white mt-0.5 tracking-wider">PRO FOOTWEAR BOX</span>
-                                            <span class="text-[9px] text-white/90 font-semibold mt-0.5">330 × 215 × 120 MM</span>
-                                        </div>
-                                        <div class="box-face face-back rounded-sm">
-                                            <i class="fa-solid fa-barcode text-2xl text-white"></i>
-                                            <span class="text-[9px] font-bold tracking-wider mt-1">350 GSM + GLOSS UV</span>
-                                        </div>
-                                        <div class="box-face face-right rounded-sm">
-                                            <span class="display-heading text-lg text-white">E-FLUTE</span>
-                                            <span class="text-[9px] font-bold uppercase tracking-wider">LITHO LAM</span>
-                                        </div>
-                                        <div class="box-face face-left rounded-sm">
-                                            <span class="display-heading text-lg text-white">UK 9 / US 10</span>
-                                            <span class="text-[9px] font-bold uppercase tracking-wider">COBALT EDITION</span>
-                                        </div>
-                                        <div class="box-face face-top rounded-sm">
-                                            <i class="fa-solid fa-shoe-prints text-xl text-white mb-1"></i>
-                                            <span class="display-heading text-base text-white tracking-widest">STRUCTURAL DIE</span>
-                                        </div>
-                                        <div class="box-face face-bottom rounded-sm">
-                                            <span class="text-[9px] font-bold tracking-widest">CRASH-LOCK AUTO BASE</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="pt-3 border-t border-white/20 space-y-2">
-                                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
-                                    <span>ROTATION ANGLE</span>
-                                    <span id="angleReadout">180°</span>
-                                </div>
-                                <input type="range" id="angleSlider" min="0" max="360" value="180" class="w-full cyan-slider" aria-label="Rotate 3D Box Angle">
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         3. PORTFOLIO GALLERY WITH FILTERS
-         ========================================================================= -->
-    <section id="portfolio" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-200">CURATED PACKAGING GALLERY</span>
-                    <h2 class="display-heading text-4xl sm:text-5xl text-white mt-1">BOX STRUCTURES &amp; DIE-LINES</h2>
-                </div>
-
-                <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="categoryFilterBar">
-                    <button onclick="filterPortfolio('all', this)" class="cat-pill active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer">ALL BOXES</button>
-                    <button onclick="filterPortfolio('crash-lock', this)" class="cat-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer">CRASH-LOCK</button>
-                    <button onclick="filterPortfolio('tuck-end', this)" class="cat-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer">TUCK-END</button>
-                    <button onclick="filterPortfolio('corrugated', this)" class="cat-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer">CORRUGATED</button>
-                    <button onclick="filterPortfolio('footwear', this)" class="cat-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer">FOOTWEAR</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7" id="portfolioGrid">
-
-                <!-- PROJECT 1: Crash-Lock Bottom Box -->
-                <article data-category="crash-lock" data-title="Crash-Lock Bottom Box auto-bottom rigid retail carton" class="portfolio-item cyan-glass-card rounded-[30px] overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-60 bg-gradient-to-b from-white/10 to-black/25 flex items-center justify-center p-6 overflow-hidden border-b border-white/20">
-                            <span class="display-heading text-7xl text-white/10 absolute select-none pointer-events-none">AUTO-LOCK</span>
-                            <div class="relative z-10 text-center space-y-2.5 group-hover:scale-105 transition-transform duration-500">
-                                <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-white/60 flex items-center justify-center text-white shadow-lg">
-                                    <i class="fa-solid fa-box-open text-2xl"></i>
-                                </div>
-                                <div class="text-xs font-bold uppercase tracking-widest text-white">ECMA A6020 AUTO-BOTTOM</div>
-                                <div class="text-[11px] text-cyan-100 font-medium">350 GSM Virgin SBS • Spot UV</div>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#032438]/80 border border-white/40 text-white">
-                                CRASH-LOCK BOTTOM
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="display-heading text-3xl text-white">Crash-Lock Bottom Box</h3>
-                            <p class="text-sm text-cyan-50/85 leading-relaxed">High-speed pre-glued auto-bottom carton engineered for fast line packing and heavy retail products.</p>
-                            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">350 GSM SBS</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Matte + Spot UV</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">CAD Die-Line</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                        <button onclick="openSpecModal('Crash-Lock Bottom Box', 'ECMA A6020', '350 GSM Virgin SBS', '4-Color Offset + Matte Lam + Spot UV', 'Custom L × W × H (Tolerance ±0.1 mm)')" class="outline-pill-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider cursor-pointer">
-                            View Specs
-                        </button>
-                        <a href="#contact" class="circle-arrow-btn text-white" aria-label="Inquire about Crash-Lock Bottom Box"><i class="fa-solid fa-chevron-right text-xs"></i></a>
-                    </div>
-                </article>
-
-                <!-- PROJECT 2: Tuck-End Mono-Carton -->
-                <article data-category="tuck-end" data-title="Tuck-End Carton reverse straight tuck-end pharma cosmetic box" class="portfolio-item cyan-glass-card rounded-[30px] overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-60 bg-gradient-to-b from-white/10 to-black/25 flex items-center justify-center p-6 overflow-hidden border-b border-white/20">
-                            <span class="display-heading text-7xl text-white/10 absolute select-none pointer-events-none">TUCK-END</span>
-                            <div class="relative z-10 text-center space-y-2.5 group-hover:scale-105 transition-transform duration-500">
-                                <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-white/60 flex items-center justify-center text-white shadow-lg">
-                                    <i class="fa-solid fa-cube text-2xl"></i>
-                                </div>
-                                <div class="text-xs font-bold uppercase tracking-widest text-white">RTE / STE MONO-CARTON</div>
-                                <div class="text-[11px] text-cyan-100 font-medium">300 GSM FBB • Foil &amp; Emboss</div>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#032438]/80 border border-white/40 text-white">
-                                TUCK-END CARTON
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="display-heading text-3xl text-white">Tuck-End Mono-Carton</h3>
-                            <p class="text-sm text-cyan-50/85 leading-relaxed">Clean reverse and straight tuck-end cartons tailored for cosmetics, electronics, FMCG, and pharma lines.</p>
-                            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">300–350 GSM FBB</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Dripoff UV</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Dust Flaps</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                        <button onclick="openSpecModal('Tuck-End Mono-Carton', 'ECMA A2020 (RTE)', '300 GSM Folding Box Board', 'CMYK + Pantone + Dripoff Coating', 'Custom retail sizing with thumb-notch')" class="outline-pill-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider cursor-pointer">
-                            View Specs
-                        </button>
-                        <a href="#contact" class="circle-arrow-btn text-white" aria-label="Inquire about Tuck-End Carton"><i class="fa-solid fa-chevron-right text-xs"></i></a>
-                    </div>
-                </article>
-
-                <!-- PROJECT 3: 5-Ply Corrugated Master Shipper -->
-                <article data-category="corrugated" data-title="Corrugated Master Box 3-ply 5-ply FEFCO shipping carton" class="portfolio-item cyan-glass-card rounded-[30px] overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-60 bg-gradient-to-b from-white/10 to-black/25 flex items-center justify-center p-6 overflow-hidden border-b border-white/20">
-                            <span class="display-heading text-7xl text-white/10 absolute select-none pointer-events-none">5-PLY RSC</span>
-                            <div class="relative z-10 text-center space-y-2.5 group-hover:scale-105 transition-transform duration-500">
-                                <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-white/60 flex items-center justify-center text-white shadow-lg">
-                                    <i class="fa-solid fa-boxes-stacked text-2xl"></i>
-                                </div>
-                                <div class="text-xs font-bold uppercase tracking-widest text-white">FEFCO 0201 SHIPPER</div>
-                                <div class="text-[11px] text-cyan-100 font-medium">5-Ply Kraft • High BF / ECT</div>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#032438]/80 border border-white/40 text-white">
-                                CORRUGATED MASTER
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="display-heading text-3xl text-white">5-Ply Corrugated Shipper</h3>
-                            <p class="text-sm text-cyan-50/85 leading-relaxed">Heavy-duty export and e-commerce master cartons calculated for stacking compression and safe transit.</p>
-                            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">B/C Flute 5-Ply</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Flexo Print</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Export Grade</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                        <button onclick="openSpecModal('5-Ply Corrugated Master Shipper', 'FEFCO 0201 (RSC)', '150–180 GSM Kraft Liner', '2-Color Flexo / Litho Top Sheet', 'High Bursting Factor (BF 22–28)')" class="outline-pill-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider cursor-pointer">
-                            View Specs
-                        </button>
-                        <a href="#contact" class="circle-arrow-btn text-white" aria-label="Inquire about Corrugated Box"><i class="fa-solid fa-chevron-right text-xs"></i></a>
-                    </div>
-                </article>
-
-                <!-- PROJECT 4: Litho-Laminated Footwear Box -->
-                <article data-category="footwear" data-title="Footwear Box sneaker shoe box E-flute litho laminated" class="portfolio-item cyan-glass-card rounded-[30px] overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-60 bg-gradient-to-b from-white/10 to-black/25 flex items-center justify-center p-6 overflow-hidden border-b border-white/20">
-                            <span class="display-heading text-7xl text-white/10 absolute select-none pointer-events-none">FOOTWEAR</span>
-                            <div class="relative z-10 text-center space-y-2.5 group-hover:scale-105 transition-transform duration-500">
-                                <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-white/60 flex items-center justify-center text-white shadow-lg">
-                                    <i class="fa-solid fa-shoe-prints text-2xl"></i>
-                                </div>
-                                <div class="text-xs font-bold uppercase tracking-widest text-white">PRO SNEAKER &amp; SHOE BOX</div>
-                                <div class="text-[11px] text-cyan-100 font-medium">E-Flute Litho-Lam • Hinged Lid</div>
-                            </div>
-                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#032438]/80 border border-white/40 text-white">
-                                FOOTWEAR BOXES
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="display-heading text-3xl text-white">Litho-Laminated Footwear Box</h3>
-                            <p class="text-sm text-cyan-50/85 leading-relaxed">Signature athletic and casual shoe boxes with clean air-vent die-cuts, size labels, and strong hinged lids.</p>
-                            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">E-Flute + 300 GSM</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">Gloss / Matte Lam</span>
-                                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/25">UK/US Size Panel</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                        <button onclick="openSpecModal('Litho-Laminated Footwear Box', 'FEFCO 0427 Hinged Lid', 'E-Flute + 300 GSM Duplex Top', 'Full CMYK Offset + Lamination', '330 × 215 × 120 mm (Standard Adult)')" class="outline-pill-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider cursor-pointer">
-                            View Specs
-                        </button>
-                        <a href="#contact" class="circle-arrow-btn text-white" aria-label="Inquire about Footwear Box"><i class="fa-solid fa-chevron-right text-xs"></i></a>
-                    </div>
-                </article>
-
-            </div>
-
-            <div id="emptyState" class="hidden text-center py-12 cyan-glass-card rounded-3xl mt-6">
-                <p class="text-sm text-cyan-100">No box styles matched your search. Try clearing the search or selecting <strong>All Boxes</strong>.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         4. CONTACT / QUOTE SECTION
-         ========================================================================= -->
-    <section id="contact" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="cyan-glass-frame rounded-[34px] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-6 space-y-4">
-                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-200">START YOUR PROJECT</span>
-                    <h2 class="display-heading text-4xl sm:text-5xl text-white">GET A CUSTOM DIE-LINE &amp; QUOTE</h2>
-                    <p class="text-sm text-cyan-50/90 leading-relaxed">
-                        Share your box dimensions (L × W × H in mm), board GSM, and print finish. We reply quickly with production-ready artwork and CAD die-lines.
-                    </p>
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="https://wa.me/919999999999?text=Hi%20Govind%20Graphics%2C%20I%20need%20a%20custom%20packaging%20box%20quote." target="_blank" rel="noopener" class="white-pill-btn px-6 py-3 rounded-full text-xs uppercase tracking-wider inline-flex items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>WHATSAPP US</span>
-                        </a>
-                        <a href="mailto:hello@govindgraphics.in" class="outline-pill-btn px-6 py-3 rounded-full text-xs uppercase tracking-wider inline-flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-sm"></i>
-                            <span>EMAIL STUDIO</span>
-                        </a>
-                    </div>
-                </div>
-
-                <form onsubmit="handleQuoteSubmit(event)" class="lg:col-span-6 cyan-glass-card rounded-3xl p-6 space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input type="text" required placeholder="Your Name" class="w-full bg-white/10 border border-white/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/65 focus:outline-none focus:border-cyan-200">
-                        <input type="tel" required placeholder="Phone / WhatsApp" class="w-full bg-white/10 border border-white/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/65 focus:outline-none focus:border-cyan-200">
-                    </div>
-                    <input type="text" required placeholder="Box Type & Size (e.g., Footwear Box 330×215×120 mm)" class="w-full bg-white/10 border border-white/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/65 focus:outline-none focus:border-cyan-200">
-                    <textarea rows="3" placeholder="Quantity, GSM, lamination or UV notes..." class="w-full bg-white/10 border border-white/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/65 focus:outline-none focus:border-cyan-200"></textarea>
-                    <button type="submit" class="w-full white-pill-btn py-3.5 rounded-full text-xs uppercase tracking-wider cursor-pointer">
-                        Send Quote Request
-                    </button>
-                    <p id="quoteSuccess" class="hidden text-xs text-cyan-200 text-center font-semibold pt-1">
-                        Thanks! Your quote request is ready—you can also reach us directly on WhatsApp.
-                    </p>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/15 py-6 px-4 sm:px-6 lg:px-8 text-center text-xs text-cyan-100/75">
-        <p>&copy; 2026 Govind Graphics — Packaging &amp; Footwear Box Studio. All rights reserved.</p>
-    </footer>
-
-    <!-- Spec Modal -->
-    <div id="specModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-        <div class="cyan-glass-frame rounded-3xl max-w-md w-full p-6 space-y-4 relative">
-            <button onclick="closeSpecModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white cursor-pointer" aria-label="Close modal">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-200">TECHNICAL SPECIFICATION</span>
-                <h3 id="modalTitle" class="display-heading text-3xl text-white mt-0.5">Box Title</h3>
-            </div>
-            <div class="space-y-2.5 text-sm border-t border-white/20 pt-3">
-                <div class="flex justify-between gap-4"><span class="text-cyan-100/80">Standard:</span><span id="modalStd" class="font-semibold text-right">-</span></div>
-                <div class="flex justify-between gap-4"><span class="text-cyan-100/80">Material:</span><span id="modalMat" class="font-semibold text-right">-</span></div>
-                <div class="flex justify-between gap-4"><span class="text-cyan-100/80">Print &amp; Finish:</span><span id="modalFinish" class="font-semibold text-right">-</span></div>
-                <div class="flex justify-between gap-4"><span class="text-cyan-100/80">Dimensions:</span><span id="modalDim" class="font-semibold text-right">-</span></div>
-            </div>
-            <a href="#contact" onclick="closeSpecModal()" class="block w-full white-pill-btn py-3 rounded-full text-center text-xs uppercase tracking-wider">
-                Request This Die-Line
-            </a>
-        </div>
-    </div>
-
-    <!-- JavaScript -->
-    <script>
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        }
-
-        function filterPortfolio(category, btnEl) {
-            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-
-            const items = document.querySelectorAll('.portfolio-item');
-            let visibleCount = 0;
-            items.forEach(item => {
-                const match = category === 'all' || item.dataset.category === category;
-                item.classList.toggle('hidden', !match);
-                if (match) visibleCount++;
-            });
-            document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
-        }
-
-        function jumpToCategory(category) {
-            const target = document.getElementById('portfolio');
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-            const pills = document.querySelectorAll('.cat-pill');
-            const map = { 'all': 0, 'crash-lock': 1, 'tuck-end': 2, 'corrugated': 3, 'footwear': 4 };
-            const idx = map[category] ?? 0;
-            filterPortfolio(category, pills[idx]);
-        }
-
-        function searchPortfolio(query) {
-            const q = query.trim().toLowerCase();
-            const items = document.querySelectorAll('.portfolio-item');
-            let visibleCount = 0;
-            items.forEach(item => {
-                const hay = (item.dataset.title || '').toLowerCase();
-                const match = !q || hay.includes(q);
-                item.classList.toggle('hidden', !match);
-                if (match) visibleCount++;
-            });
-            document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
-        }
-
-        // 3D Box Interactive Controls
-        const box = document.getElementById('packagingBox3D');
-        const slider = document.getElementById('angleSlider');
-        const readout = document.getElementById('angleReadout');
-        const toggleSpinBtn = document.getElementById('toggleSpinBtn');
-        const spinLabel = document.getElementById('spinLabel');
-        let isSpinning = true;
-
-        function setBoxAngle(deg) {
-            box.classList.remove('auto-spin');
-            isSpinning = false;
-            spinLabel.textContent = 'SPIN ON';
-            box.style.transform = `rotateX(-18deg) rotateY(${deg}deg)`;
-            readout.textContent = `${deg}°`;
-        }
-
-        slider.addEventListener('input', (e) => setBoxAngle(e.target.value));
-
-        toggleSpinBtn.addEventListener('click', () => {
-            isSpinning = !isSpinning;
-            if (isSpinning) {
-                box.style.transform = '';
-                box.classList.add('auto-spin');
-                spinLabel.textContent = 'AUTO-SPIN';
-            } else {
-                box.classList.remove('auto-spin');
-                box.style.transform = `rotateX(-18deg) rotateY(${slider.value}deg)`;
-                spinLabel.textContent = 'SPIN ON';
-            }
-        });
-
-        // Spec Modal
-        function openSpecModal(title, std, mat, finish, dim) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalStd').textContent = std;
-            document.getElementById('modalMat').textContent = mat;
-            document.getElementById('modalFinish').textContent = finish;
-            document.getElementById('modalDim').textContent = dim;
-            document.getElementById('specModal').classList.remove('hidden');
-        }
-
-        function closeSpecModal() {
-            document.getElementById('specModal').classList.add('hidden');
-        }
-
-        function handleQuoteSubmit(e) {
-            e.preventDefault();
-            document.getElementById('quoteSuccess').classList.remove('hidden');
-            e.target.reset();
-        }
-    </script>
-</body>
-</html>
-Displaying index.html.
+/* ===== GOVIND GRAPHICS — PREMIUM GLASS LOGO HEADER ===== */
+
+.gg-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 3%;
+    background: linear-gradient(90deg,
+        rgba(2, 24, 39, .88),
+        rgba(0, 67, 83, .72),
+        rgba(2, 24, 39, .88));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(180, 245, 255, .35);
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+.gg-header-inner {
+    max-width: 1450px;
+    min-height: 145px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.gg-glass-bar {
+    position: absolute;
+    left: 75px;
+    right: 0;
+    height: 112px;
+    border-radius: 8px;
+    background: linear-gradient(100deg,
+        rgba(255,255,255,.13),
+        rgba(20,119,139,.25),
+        rgba(255,255,255,.08));
+    border: 1px solid rgba(220,250,255,.34);
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,.24),
+        0 10px 35px rgba(0,0,0,.22);
+    transform: skewY(-1deg);
+}
+
+.gg-logo-glass {
+    width: 165px;
+    height: 165px;
+    flex-shrink: 0;
+    z-index: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 35px;
+    background: linear-gradient(135deg,
+        rgba(255,255,255,.35),
+        rgba(255,255,255,.09) 45%,
+        rgba(4,30,48,.55));
+    border: 2px solid rgba(255,255,255,.48);
+    box-shadow:
+        inset 2px 2px 5px rgba(255,255,255,.5),
+        inset -3px -5px 15px rgba(0,0,0,.2),
+        0 18px 35px rgba(0,0,0,.4),
+        0 0 25px rgba(0,210,255,.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.gg-logo-glass::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: -28px;
+    top: 18px;
+    z-index: -1;
+    border-radius: 35px;
+    background: rgba(255,255,255,.10);
+    border: 2px solid rgba(255,255,255,.28);
+}
+
+.gg-logo-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(72deg,
+        transparent 35%,
+        rgba(255,255,255,.18) 47%,
+        transparent 58%);
+    pointer-events: none;
+}
+
+.gg-logo-svg {
+    width: 135px;
+    height: 135px;
+    filter:
+        drop-shadow(0 5px 3px rgba(0,0,0,.5))
+        drop-shadow(0 0 9px rgba(0,220,255,.35));
+}
+
+.gg-brand-content {
+    position: relative;
+    z-index: 3;
+    margin-left: 34px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gg-brand-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 4.2vw, 62px);
+    line-height: .95;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 3px 8px rgba(0,0,0,.35);
+    white-space: nowrap;
+}
+
+.gg-brand-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 1.8vw, 26px);
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.9);
+    margin-top: 7px;
+    text-transform: uppercase;
+}
+
+.gg-nav {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+    padding: 0 10px 0 20px;
+    position: relative;
+    z-index: 4;
+}
+
+.gg-nav a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    color: rgba(255,255,255,.9);
+    text-decoration: none;
+    transition: .25s;
+}
+
+.gg-nav a:hover {
+    color: #62f3ff;
+    text-shadow: 0 0 12px #00dfff;
+}
+
+@media(max-width: 900px) {
+    .gg-header-inner { min-height: 110px; }
+    .gg-logo-glass { width: 115px; height: 115px; border-radius: 25px; }
+    .gg-logo-svg { width: 95px; height: 95px; }
+    .gg-glass-bar { left: 50px; height: 85px; }
+    .gg-brand-content { margin-left: 20px; }
+    .gg-nav { display: none; }
+}
+
+@media(max-width: 520px) {
+    .gg-header { padding: 10px; }
+    .gg-header-inner { min-height: 85px; }
+    .gg-logo-glass { width: 85px; height: 85px; border-radius: 20px; }
+    .gg-logo-svg { width: 72px; height: 72px; }
+    .gg-logo-glass::before { left: -12px; top: 10px; }
+    .gg-glass-bar { left: 35px; height: 65px; }
+    .gg-brand-content { margin-left: 13px; }
+    .gg-brand-title { font-size: clamp(22px, 6vw, 32px); }
+    .gg-brand-subtitle { font-size: 9px; letter-spacing: .5px; }
+}
