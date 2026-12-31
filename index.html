@@ -1,540 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Govind Graphics | Packaging & Graphic Design Portfolio</title>
-  <style>
-    :root {
-      --bg: #0f1419;
-      --card: #171f27;
-      --accent: #38bdf8;
-      --accent-warm: #facc15;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #26323f;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footwear Packaging Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #090a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #4facfe;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
 
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      scroll-behavior: smooth;
-    }
+        /* Ambient Glow */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,242,254,0.08) 0%, rgba(79,172,254,0.03) 50%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
 
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 20, 25, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+        }
 
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--text);
-    }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .logo span {
-      color: var(--accent);
-    }
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 4rem 5%;
+            min-height: 60vh;
+        }
 
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
+        .hero-text {
+            max-width: 500px;
+        }
 
-    nav a:hover {
-      color: var(--accent);
-    }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
 
-    /* Hero Section */
-    .hero {
-      padding: 80px 8% 60px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
+        /* 3D Box Placeholder */
+        .box-3d {
+            width: 300px;
+            height: 300px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
 
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+        }
 
-    .hero h1 {
-      font-size: 3rem;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(15px);
+            transition: transform 0.3s ease;
+        }
 
-    .hero h1 span {
-      color: var(--accent-warm);
-    }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+        }
 
-    .hero h2 {
-      font-size: 1.25rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 580px;
-      margin-bottom: 28px;
-      font-size: 1.05rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1116;
-    }
-
-    .btn-primary:hover {
-      background: #7dd3fc;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Interactive 3D Rotating Box Showcase */
-    .stage-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, #1e293b 0%, #0f1419 75%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 20px;
-    }
-
-    .scene {
-      width: 220px;
-      height: 150px;
-      perspective: 800px;
-      margin: 20px 0 30px;
-      cursor: grab;
-    }
-
-    .box-3d {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: spinBox 10s infinite linear;
-    }
-
-    .scene:hover .box-3d {
-      animation-play-state: paused;
-    }
-
-    .face {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      text-align: center;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.35);
-      user-select: none;
-    }
-
-    .face.front, .face.back {
-      width: 220px;
-      height: 130px;
-      background: linear-gradient(135deg, #0e7490, #155e75);
-      color: #fff;
-    }
-    .face.front  { transform: rotateY(0deg) translateZ(75px); }
-    .face.back   { transform: rotateY(180deg) translateZ(75px); }
-
-    .face.right, .face.left {
-      width: 150px;
-      height: 130px;
-      left: 35px;
-      background: linear-gradient(135deg, #b45309, #78350f);
-      color: #fef3c7;
-      font-size: 0.85rem;
-    }
-    .face.right  { transform: rotateY(90deg) translateZ(110px); }
-    .face.left   { transform: rotateY(-90deg) translateZ(110px); }
-
-    .face.top, .face.bottom {
-      width: 220px;
-      height: 150px;
-      top: -10px;
-      background: #d97706;
-      color: #fffbeb;
-      font-size: 0.8rem;
-    }
-    .face.top    { transform: rotateX(90deg) translateZ(65px); }
-    .face.bottom { transform: rotateX(-90deg) translateZ(65px); }
-
-    @keyframes spinBox {
-      0%   { transform: rotateX(-18deg) rotateY(0deg); }
-      100% { transform: rotateX(-18deg) rotateY(360deg); }
-    }
-
-    .stage-hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 70px 8%;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 40px;
-      max-width: 680px;
-    }
-
-    /* About & Tools */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 30px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .skill-tag {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Portfolio Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 26px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-    }
-
-    .project-num {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--accent-warm);
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-
-    .project-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
-
-    .tech-name {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .brands-box {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    .brands-box strong {
-      color: var(--text);
-    }
-
-    /* Contact */
-    .contact-card {
-      background: linear-gradient(135deg, #16222f, #111922);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 40px;
-      text-align: center;
-    }
-
-    .contact-card h2 {
-      font-size: 1.9rem;
-      margin-bottom: 10px;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .email-pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 850px) {
-      .hero, .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 2.3rem;
-      }
-    }
-  </style>
+        .card h3 {
+            margin-top: 0;
+        }
+    </style>
 </head>
 <body>
+    <div class="ambient-glow"></div>
 
-  <!-- Header -->
-  <header>
-    <div class="logo">GOVIND <span>GRAPHICS</span></div>
     <nav>
-      <a href="#about">About</a>
-      <a href="#work">Packaging Work</a>
-      <a href="#contact">Contact</a>
+        <div class="logo">PACKAGING.DESIGN</div>
+        <div>Work</div>
     </nav>
-  </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div>
-      <span class="badge">Packaging & Graphic Design Portfolio</span>
-      <h1>Hi, I'm <span>Govind</span></h1>
-      <h2>Packaging & Graphic Designer</h2>
-      <p>
-        Packaging design to me is more than structure—it is a bridge between product and consumer,
-        elevating how people perceive and value what is inside.
-      </p>
-      <div class="btn-group">
-        <a href="#work" class="btn btn-primary">Explore Packaging Work</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-    </div>
-
-    <!-- Interactive 3D Rotating Box -->
-    <div class="stage-wrapper">
-      <div class="scene">
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Footwear Packaging Innovation</h1>
+            <p>Architecting structural packaging and dielines for modern footwear brands.</p>
+        </div>
         <div class="box-3d">
-          <div class="face front">
-            <div>GOVIND GRAPHICS</div>
-            <small style="font-weight:400; font-size:0.75rem; opacity:0.85;">Structural & Print Packaging</small>
-          </div>
-          <div class="face back">
-            <div>DIE-LINE READY</div>
-            <small style="font-weight:400; font-size:0.75rem; opacity:0.85;">CMYK Offset & Corrugated</small>
-          </div>
-          <div class="face right">3-PLY / 5-PLY<br/>CORRUGATED</div>
-          <div class="face left">FOOTWEAR &<br/>RETAIL BOXES</div>
-          <div class="face top">TOP FLAP — SEALED</div>
-          <div class="face bottom">AUTO-LOCK BOTTOM</div>
+            <p>3D Shoebox Model</p>
         </div>
-      </div>
-      <div class="stage-hint">3D Packaging Preview (Hover to pause rotation)</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-sub">Structural die-lines and print-ready artwork crafted for production accuracy.</p>
-    <div class="about-grid">
-      <div>
-        <p style="color:#e2e8f0; font-size:1.02rem;">
-          Hi, I am Govind, a Graphic Designer specializing in Corrugated Box and Footwear Packaging Design.
-          I use <strong>CorelDRAW</strong> and <strong>Adobe Photoshop</strong> to create structural yet visually
-          compelling die-lines and print-ready artwork that protect products and elevate brand identity.
-        </p>
-        <div class="skills-list">
-          <span class="skill-tag">CorelDRAW (Die-Lines & Vector)</span>
-          <span class="skill-tag">Adobe Photoshop (3D Mockups)</span>
-          <span class="skill-tag">CMYK Offset Print Prep</span>
-          <span class="skill-tag">Corrugated & Duplex Boxes</span>
+    <section class="gallery">
+        <div class="card">
+            <h3>Velocity Runner Box</h3>
+            <p>High-impact structural carton with matte finish.</p>
         </div>
-      </div>
-      <div style="background:#0f172a; padding:20px; border-radius:10px; border:1px solid var(--border);">
-        <h3 style="font-size:1.05rem; margin-bottom:10px; color:var(--accent-warm);">Core Deliverables</h3>
-        <ul style="list-style:none; color:var(--muted); font-size:0.92rem; line-height:1.9;">
-          <li>• Custom Packaging Die-Lines</li>
-          <li>• Footwear & Retail Box Artwork</li>
-          <li>• Corrugated Shipping Cartons</li>
-          <li>• Realistic 3D Box Mockups</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Work Section with Professional Box Names -->
-  <section id="work">
-    <h2 class="section-title">Packaging Projects</h2>
-    <p class="section-sub">Industry-standard structural box designs and commercial brand artworks.</p>
-
-    <div class="projects-grid">
-      <!-- Project 01 -->
-      <div class="project-card">
-        <div>
-          <div class="project-num">01.</div>
-          <h3>Crash-Lock Bottom Box</h3>
-          <div class="tech-name">(Auto-Lock / Snap-Lock Bottom Carton)</div>
-          <p>
-            High-strength structural bottom-locking retail boxes engineered for fast assembly and secure
-            weight support without bottom tape, paired with vibrant CMYK brand graphics.
-          </p>
+        <div class="card">
+            <h3>Terra Sandal Carton</h3>
+            <p>Eco-friendly foldable packaging design.</p>
         </div>
-        <div class="brands-box">
-          <strong>Featured Works:</strong> Super Soft Footwear, GNR, JQR
+        <div class="card">
+            <h3>Cloud Slipper Sleeve</h3>
+            <p>Minimalist slip-case construction.</p>
         </div>
-      </div>
-
-      <!-- Project 02 -->
-      <div class="project-card">
-        <div>
-          <div class="project-num">02.</div>
-          <h3>Tuck-End Folding Carton</h3>
-          <div class="tech-name">(Reverse / Straight Tuck-End Box)</div>
-          <p>
-            Precision die-cut folding paperboard and duplex cartons designed for footwear and retail
-            products, complete with accurate bleed, crease lines, and realistic 3D presentation.
-          </p>
-        </div>
-        <div class="brands-box">
-          <strong>Featured Works:</strong> Glamour Shoes, Amco Run, DFW Family
-        </div>
-      </div>
-
-      <!-- Project 03 -->
-      <div class="project-card">
-        <div>
-          <div class="project-num">03.</div>
-          <h3>Corrugated Master Carton</h3>
-          <div class="tech-name">(Regular Slotted Carton — RSC & Printed Box)</div>
-          <p>
-            Heavy-duty corrugated shipping and product cartons built for multi-industry durability,
-            featuring clear handling symbols, technical specification grids, and high-visibility branding.
-          </p>
-        </div>
-        <div class="brands-box">
-          <strong>Featured Works:</strong> Green Valley (Kitchen Sink), Monster Thar Boxx
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="contact-card">
-      <h2>Let's Create Your Next Packaging Design</h2>
-      <p>Available for custom box die-lines, footwear packaging, corrugated cartons, and 3D mockups.</p>
-      <a href="mailto:govindgraphic1211@gmail.com" class="email-pill">
-        govindgraphic1211@gmail.com
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Govind Graphics — Packaging & Graphic Design Portfolio
-  </footer>
-
+    </section>
 </body>
 </html>
