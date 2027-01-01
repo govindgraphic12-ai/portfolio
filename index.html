@@ -5,29 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Govind Graphics | Creative Dashboard</title>
-<meta name="description" content="Govind Graphics - Creative Design, Offset Printing and Premium Packaging.">
+<title>Govind Graphics | Premium Creative Studio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* ==========================================
-   GOVIND GRAPHICS
-   PREMIUM DARK GLASSMORPHISM DASHBOARD
-========================================== */
-
-:root {
-  --bg: #080e0b;
-  --panel: #171e1b;
-  --teal: #075c45;
-  --mint: #75e2b2;
-  --green: #27a879;
-  --text: #f5f8f5;
-  --muted: #929e97;
-  --border: rgba(255,255,255,.09);
-}
+/* ===== BASIC SETTINGS ===== */
 
 * {
   margin: 0;
@@ -40,379 +24,287 @@ html {
 }
 
 body {
-  background: #080e0b;
-  color: var(--text);
   font-family: 'Poppins', sans-serif;
+  background: #07120e;
+  color: #ffffff;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+:root {
+  --mint: #75e2b2;
+  --teal: #075c45;
+  --muted: #a2b2a9;
+  --border: rgba(255,255,255,.10);
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-/* BACKGROUND */
+/* ===== BACKGROUND ===== */
 
 .background {
   position: fixed;
   inset: 0;
-  z-index: -2;
-
-  background:
-    radial-gradient(
-      circle at 65% 25%,
-      rgba(25,120,82,.22),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 10% 80%,
-      rgba(0,80,55,.18),
-      transparent 35%
-    ),
-    linear-gradient(
-      135deg,
-      #080e0b,
-      #101a14,
-      #06130d
-    );
-}
-
-.glow {
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: .12;
   z-index: -1;
-  pointer-events: none;
+  background:
+    radial-gradient(circle at 70% 20%, #146c4a44, transparent 40%),
+    radial-gradient(circle at 10% 80%, #075c4533, transparent 35%),
+    linear-gradient(135deg,#050c09,#102019,#06120c);
 }
 
-.glow-one {
-  background: #19d69b;
-  top: 5%;
-  right: -180px;
-}
+/* ===== MAIN LAYOUT ===== */
 
-.glow-two {
-  background: #087c58;
-  bottom: 5%;
-  left: -180px;
+.dashboard {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  min-height: 100vh;
 }
-
-/* GLASS EFFECT */
 
 .glass {
   background: linear-gradient(
     135deg,
-    rgba(255,255,255,.09),
-    rgba(255,255,255,.025)
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.035)
   );
-
   border: 1px solid var(--border);
-
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.07),
-    0 12px 35px rgba(0,0,0,.22);
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
 }
 
-/* DASHBOARD */
-
-.dashboard {
-  min-height: 100vh;
-  display: flex;
-  gap: 15px;
-  padding: 15px;
-}
-
-/* SIDEBAR */
+/* ===== SIDEBAR ===== */
 
 .sidebar {
-  width: 76px;
+  width: 70px;
   flex-shrink: 0;
-
-  border-radius: 22px;
-
-  background: rgba(12,18,15,.88);
-  border: 1px solid var(--border);
-
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  height: calc(100vh - 30px);
+  position: sticky;
+  top: 15px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
+  padding: 16px 0;
 
-  padding: 18px 0;
-  gap: 13px;
-
-  position: sticky;
-  top: 15px;
-  height: calc(100vh - 30px);
+  background: rgba(8,18,13,.88);
+  border: 1px solid var(--border);
+  border-radius: 20px;
 }
 
-.side-logo {
-  width: 44px;
-  height: 44px;
+.logo-small {
+  width: 45px;
+  height: 45px;
   border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 15px;
-
-  background: rgba(255,255,255,.08);
-  border: 1px solid var(--border);
+  margin-bottom: 12px;
 }
 
-.side-logo img {
+.logo-small img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
 .side-link {
-  width: 43px;
-  height: 43px;
-  border-radius: 12px;
-
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
-
-  color: #9ca9a1;
-  font-size: 18px;
-
-  transition: .25s;
+  border-radius: 12px;
+  color: #b5c3ba;
+  font-size: 19px;
+  transition: .3s;
 }
 
 .side-link:hover,
 .side-link.active {
-  background: rgba(90,210,160,.15);
   color: var(--mint);
+  background: #75e2b21c;
 }
 
 .side-bottom {
   margin-top: auto;
 }
 
-/* MAIN */
+/* ===== MAIN AREA ===== */
 
 .main {
   flex: 1;
   min-width: 0;
-  max-width: 1600px;
+  max-width: 1550px;
   margin: auto;
 }
 
-/* TOPBAR */
+/* ===== HEADER ===== */
 
 .topbar {
-  min-height: 65px;
-
   display: flex;
-  align-items: center;
   justify-content: space-between;
-
-  gap: 15px;
+  align-items: center;
+  min-height: 65px;
   margin-bottom: 15px;
 }
 
-.page-title {
-  font-size: 23px;
+.topbar h2 {
+  font-size: 22px;
   font-weight: 600;
-  letter-spacing: -.5px;
 }
 
 .top-actions {
   display: flex;
+  gap: 12px;
   align-items: center;
-  gap: 15px;
 }
 
 .top-icon {
   width: 38px;
   height: 38px;
-
-  border: 1px solid var(--border);
-  border-radius: 12px;
-
-  background: rgba(255,255,255,.06);
-  color: #d5e2d9;
-
   display: grid;
   place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: #ffffff0b;
+  border: 1px solid var(--border);
 }
 
-.profile-mini {
+.profile {
   width: 40px;
   height: 40px;
-
-  border-radius: 13px;
-  background: #17543d;
-  border: 1px solid #75e2b266;
-
   display: grid;
   place-items: center;
-
-  font-size: 14px;
+  border-radius: 12px;
+  background: #176345;
+  color: white;
   font-weight: 600;
 }
 
-/* DASHBOARD GRID */
+/* ===== GRID ===== */
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
-  gap: 14px;
+  gap: 15px;
 }
 
-/* HERO */
+/* ===== HERO CARD ===== */
 
-.hero-card {
-  min-height: 365px;
-  border-radius: 22px;
-  overflow: hidden;
+.hero {
+  min-height: 400px;
   position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 32px;
 
   background:
-    radial-gradient(
-      circle at 65% 40%,
-      rgba(80,120,91,.35),
-      transparent 45%
-    ),
-    linear-gradient(
-      120deg,
-      #292c28,
-      #25372d,
-      #14231b
-    );
-
-  display: flex;
-  align-items: center;
-  padding: 30px;
+    radial-gradient(circle at 75% 35%, #96704c55, transparent 45%),
+    linear-gradient(120deg,#28332c,#34463a,#14241b);
 }
 
 .hero-content {
   position: relative;
   z-index: 3;
-  width: 55%;
+  width: 57%;
 }
 
-.hero-small {
-  color: var(--mint);
+.eyebrow {
   font-size: 11px;
   letter-spacing: 2px;
+  color: var(--mint);
   font-weight: 600;
 }
 
-.hero-content h1 {
-  font-size: clamp(28px,3vw,45px);
-  line-height: 1.25;
-  margin: 15px 0;
-  font-weight: 600;
+.hero h1 {
+  font-size: clamp(28px,3.5vw,48px);
+  line-height: 1.2;
+  margin: 17px 0;
 }
 
-.hero-content p {
-  color: #d1d8d2;
+.hero h1 span {
+  color: var(--mint);
+}
+
+.hero p {
   font-size: 12px;
-  line-height: 1.8;
-  max-width: 340px;
+  line-height: 1.9;
+  color: #d1dcd4;
+  max-width: 330px;
 }
 
-.hero-btn {
+.btn {
   display: inline-block;
   margin-top: 20px;
-
-  padding: 10px 20px;
+  padding: 11px 20px;
   border-radius: 9px;
-
-  background: #f5f8f5;
-  color: #14251c;
-
+  background: #f3fff8;
+  color: #092016;
   font-size: 11px;
   font-weight: 600;
-
   transition: .3s;
 }
 
-.hero-btn:hover {
+.btn:hover {
   background: var(--mint);
   transform: translateY(-3px);
 }
 
-/* YOUR PHOTO */
+/* ===== YOUR PHOTO ===== */
 
 .hero-photo {
   position: absolute;
   right: 0;
   bottom: 0;
-
-  width: 53%;
+  width: 54%;
   height: 100%;
-
   display: flex;
-  justify-content: center;
   align-items: flex-end;
-
-  pointer-events: none;
+  justify-content: center;
 }
 
 .hero-photo img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   object-position: center bottom;
-
-  filter: drop-shadow(-10px 5px 20px #00000055);
+  display: block;
+  filter: drop-shadow(-8px 5px 18px #00000055);
 }
 
-/* HERO STATS */
+/* ===== HERO BOTTOM GLASS ===== */
 
 .hero-stats {
   position: absolute;
-
-  left: 18px;
-  right: 18px;
-  bottom: 15px;
-
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
   z-index: 5;
 
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 8px;
+  gap: 10px;
 
   padding: 13px;
-  border-radius: 14px;
+  border-radius: 13px;
 
-  background: rgba(20,30,25,.78);
-  border: 1px solid rgba(255,255,255,.12);
-
+  background: rgba(13,28,20,.82);
+  border: 1px solid #ffffff20;
   backdrop-filter: blur(20px);
 }
 
-.hero-stat strong {
+.hero-stats strong {
   display: block;
-  font-size: 18px;
+  font-size: 15px;
 }
 
-.hero-stat span {
-  color: #aebbb3;
+.hero-stats span {
+  color: #aab9ae;
   font-size: 9px;
 }
 
-/* RIGHT COLUMN */
+/* ===== RIGHT CARDS ===== */
 
 .right-column {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 14px;
+  gap: 15px;
 }
 
 .panel {
@@ -421,217 +313,171 @@ button {
   overflow: hidden;
 }
 
-.panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.panel-title {
+  font-size: 13px;
+  font-weight: 500;
   margin-bottom: 15px;
 }
 
-.panel-heading h3 {
-  font-size: 13px;
-  font-weight: 500;
-}
-
 .live-dot {
+  display: inline-block;
   width: 7px;
   height: 7px;
-
-  display: inline-block;
-
-  background: var(--mint);
   border-radius: 50%;
-
-  margin-right: 6px;
-
-  box-shadow: 0 0 9px var(--mint);
+  background: var(--mint);
+  margin-right: 7px;
+  box-shadow: 0 0 10px var(--mint);
 }
 
-/* ANALYTICS GRAPH */
+/* ===== GRAPH ===== */
 
 .chart {
   width: 100%;
   height: 135px;
-  overflow: visible;
 }
 
-.chart-grid {
-  stroke: #ffffff13;
-  stroke-width: 1;
-}
-
-.chart-label {
-  fill: #9daaa2;
-  font-size: 9px;
-}
-
-.chart-line-one {
+.chart-line {
   fill: none;
-  stroke: #a4d99c;
+  stroke: #a7dba4;
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-.chart-line-two {
+.chart-line2 {
   fill: none;
-  stroke: #d3b978;
+  stroke: #d1b779;
   stroke-width: 2;
   stroke-linecap: round;
 }
 
-/* PROJECT CARD */
+.chart-grid {
+  stroke: #ffffff17;
+}
 
-.project-panel {
+.chart text {
+  fill: #9ba99f;
+  font-size: 9px;
+}
+
+/* ===== PROJECT ===== */
+
+.project {
   display: flex;
   align-items: center;
   gap: 15px;
-  min-height: 110px;
 }
 
-.project-thumb {
+.project-image {
   width: 95px;
   height: 90px;
-
   flex-shrink: 0;
-
-  border-radius: 12px;
-
   display: grid;
   place-items: center;
-
+  border-radius: 12px;
   font-size: 34px;
-
-  background: linear-gradient(
-    140deg,
-    #23483a,
-    #101b16
-  );
-
-  border: 1px solid #ffffff17;
+  background: linear-gradient(135deg,#24523d,#101d15);
 }
 
-.project-info h4 {
+.project h4 {
   font-size: 12px;
   font-weight: 500;
 }
 
-.project-info p {
-  font-size: 10px;
+.project p {
   color: var(--muted);
-  margin-top: 5px;
+  font-size: 10px;
+  margin-top: 6px;
 }
 
-.project-tag {
-  display: inline-block;
-  margin-top: 9px;
-  font-size: 9px;
+.project small {
   color: var(--mint);
+  font-size: 9px;
 }
 
-/* BOTTOM SECTION */
+/* ===== LOWER SECTION ===== */
 
-.bottom-section {
-  margin-top: 15px;
-
+.lower-grid {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
-  gap: 14px;
+  gap: 15px;
+  margin-top: 15px;
 }
 
-.content-panel {
+.section-card {
+  padding: 22px;
   border-radius: 19px;
-  padding: 20px;
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
   margin-bottom: 20px;
 }
 
-.section-heading h3 {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.section-heading span {
-  color: var(--mint);
-  font-size: 10px;
-}
-
-/* SERVICES */
-
-.service-list {
+.services {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 12px;
 }
 
-.service-item {
-  padding: 17px 13px;
+.service {
+  padding: 16px;
   border-radius: 13px;
-
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.07);
-
+  background: #ffffff08;
+  border: 1px solid #ffffff0c;
   transition: .3s;
 }
 
-.service-item:hover {
-  background: rgba(40,170,120,.12);
-  border-color: #75e2b244;
+.service:hover {
   transform: translateY(-4px);
+  border-color: #75e2b255;
+  background: #75e2b210;
 }
 
 .service-icon {
-  font-size: 23px;
+  font-size: 25px;
   margin-bottom: 12px;
 }
 
-.service-item h4 {
+.service h4 {
   font-size: 11px;
   font-weight: 500;
 }
 
-.service-item p {
-  font-size: 9px;
+.service p {
   color: var(--muted);
-  margin-top: 5px;
+  font-size: 9px;
+  margin-top: 6px;
   line-height: 1.6;
 }
 
-/* ABOUT */
-
-.about-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.about-panel h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.about-panel p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.9;
-}
+/* ===== ABOUT ===== */
 
 .about-line {
   width: 45px;
   height: 3px;
   background: var(--mint);
-  margin-bottom: 18px;
   border-radius: 5px;
+  margin-bottom: 17px;
 }
 
-/* PORTFOLIO */
+.about h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
 
-.portfolio-panel {
+.about p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* ===== PORTFOLIO ===== */
+
+.portfolio {
   margin-top: 15px;
+  padding: 22px;
+  border-radius: 19px;
 }
 
 .portfolio-grid {
@@ -640,85 +486,37 @@ button {
   gap: 12px;
 }
 
-.portfolio-item {
-  border-radius: 13px;
-  padding: 17px 13px;
+/* ===== CONTACT ===== */
 
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.07);
-
-  transition: .3s;
-}
-
-.portfolio-item:hover {
-  transform: translateY(-4px);
-  border-color: #75e2b255;
-}
-
-.portfolio-item .service-icon {
-  font-size: 25px;
-}
-
-.portfolio-item h4 {
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.portfolio-item p {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-/* CONTACT */
-
-.contact-panel {
+.contact {
   margin-top: 15px;
   text-align: center;
   padding: 35px 20px;
+  border-radius: 19px;
 }
 
-.contact-panel h2 {
+.contact h2 {
   font-size: 22px;
 }
 
-.contact-panel p {
+.contact p {
   color: var(--muted);
   font-size: 12px;
-  margin: 10px;
+  margin-top: 10px;
 }
 
-/* FOOTER */
+/* ===== FOOTER ===== */
 
 .footer {
-  padding: 22px;
   text-align: center;
-  color: #84948a;
+  padding: 23px;
+  color: #87968d;
   font-size: 10px;
 }
 
-/* ANIMATION */
+/* ===== RESPONSIVE ===== */
 
-.fade-in {
-  animation: fadeIn .8s ease both;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1100px) {
-
+@media(max-width:1050px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
@@ -727,106 +525,59 @@ button {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
   }
-
 }
 
-@media(max-width:760px) {
-
+@media(max-width:750px) {
   .dashboard {
-    padding: 8px;
-    gap: 8px;
+    gap: 9px;
+    padding: 9px;
   }
 
   .sidebar {
-    width: 52px;
-    padding-top: 12px;
-    gap: 9px;
+    width: 53px;
   }
 
-  .side-link {
-    width: 37px;
-    height: 37px;
-    font-size: 15px;
-  }
-
-  .side-logo {
-    width: 36px;
-    height: 36px;
-  }
-
-  .topbar {
-    min-height: 48px;
-  }
-
-  .page-title {
-    font-size: 17px;
-  }
-
-  .right-column {
+  .lower-grid {
     grid-template-columns: 1fr;
   }
 
-  .bottom-section {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-card {
-    min-height: 390px;
+  .hero {
+    min-height: 400px;
     padding: 20px;
   }
 
   .hero-content {
-    width: 62%;
+    width: 65%;
   }
 
-  .hero-content h1 {
-    font-size: 29px;
+  .hero h1 {
+    font-size: 30px;
   }
 
-  .hero-photo {
-    width: 55%;
-  }
-
-  .hero-stats {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    padding: 10px 7px;
-  }
-
-  .hero-stat strong {
-    font-size: 14px;
-  }
-
-  .service-list,
+  .services,
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
-
 }
 
-@media(max-width:460px) {
-
+@media(max-width:480px) {
   .dashboard {
     display: block;
     padding: 10px;
   }
 
   .sidebar {
-    width: 100%;
-    height: 58px;
     position: relative;
     top: auto;
-
+    width: 100%;
+    height: 58px;
     flex-direction: row;
     justify-content: center;
-
-    margin-bottom: 13px;
-    border-radius: 15px;
+    margin-bottom: 14px;
     padding: 5px;
   }
 
-  .side-logo {
+  .logo-small {
     margin: 0 auto 0 5px;
   }
 
@@ -834,18 +585,12 @@ button {
     margin: 0 5px 0 auto;
   }
 
-  .side-link {
-    width: 34px;
-    height: 34px;
+  .topbar h2 {
+    font-size: 16px;
   }
 
-  .topbar {
-    margin-bottom: 12px;
-  }
-
-  .hero-card {
-    min-height: 420px;
-    align-items: flex-start;
+  .hero {
+    min-height: 430px;
   }
 
   .hero-content {
@@ -862,26 +607,26 @@ button {
   }
 
   .hero-photo {
-    width: 70%;
-    height: 70%;
+    width: 72%;
+    height: 72%;
   }
 
   .hero-stats {
-    grid-template-columns: repeat(3,1fr);
+    padding: 9px 6px;
   }
 
-  .hero-stat strong {
-    font-size: 12px;
+  .hero-stats strong {
+    font-size: 11px;
   }
 
-  .hero-stat span {
+  .hero-stats span {
     font-size: 8px;
   }
 
-  .panel {
-    padding: 14px;
+  .right-column {
+    grid-template-columns: 1fr;
+    margin-top: 15px;
   }
-
 }
 
 </style>
@@ -890,8 +635,6 @@ button {
 <body>
 
 <div class="background"></div>
-<div class="glow glow-one"></div>
-<div class="glow glow-two"></div>
 
 <div class="dashboard">
 
@@ -899,65 +642,56 @@ button {
 
 <aside class="sidebar">
 
-  <a href="#home" class="side-logo">
-    <img src="images/gd-logo-enhanced.png" alt="GD Logo">
+  <a href="#home" class="logo-small">
+    <img src="images/gd-logo-enhanced.png" alt="Govind Graphics">
   </a>
 
-  <a href="#home" class="side-link active" title="Dashboard">▦</a>
-  <a href="#services" class="side-link" title="Services">◈</a>
-  <a href="#portfolio" class="side-link" title="Portfolio">▣</a>
-  <a href="#about" class="side-link" title="About">♧</a>
-  <a href="#contact" class="side-link" title="Contact">✉</a>
+  <a href="#home" class="side-link active">▦</a>
+  <a href="#services" class="side-link">◈</a>
+  <a href="#portfolio" class="side-link">▣</a>
+  <a href="#about" class="side-link">♧</a>
+  <a href="#contact" class="side-link">✉</a>
 
   <div class="side-bottom">
-    <a href="#contact" class="side-link" title="Contact">⚙</a>
+    <a href="#contact" class="side-link">⚙</a>
   </div>
 
 </aside>
 
-
-<!-- MAIN CONTENT -->
+<!-- MAIN WEBSITE -->
 
 <main class="main">
 
-<!-- TOP BAR -->
+<!-- HEADER -->
 
 <header class="topbar">
 
-  <h2 class="page-title">
-    Creative Dashboard
-  </h2>
+  <h2>Creative Dashboard</h2>
 
   <div class="top-actions">
-
-    <button class="top-icon" aria-label="Notifications">♧</button>
-    <button class="top-icon" aria-label="Search">⌕</button>
-
-    <div class="profile-mini">GG</div>
-
+    <div class="top-icon">♧</div>
+    <div class="top-icon">⌕</div>
+    <div class="profile">GG</div>
   </div>
 
 </header>
 
-
-<!-- HERO + ANALYTICS -->
+<!-- HERO AND ANALYTICS -->
 
 <section class="dashboard-grid" id="home">
 
-  <!-- HERO CARD -->
-
-  <div class="hero-card glass fade-in">
+  <div class="hero glass">
 
     <div class="hero-content">
 
-      <span class="hero-small">
+      <span class="eyebrow">
         WELCOME TO GOVIND GRAPHICS
       </span>
 
       <h1>
         Design Beyond
         <br>
-        Imagination.
+        <span>Imagination.</span>
       </h1>
 
       <p>
@@ -965,38 +699,38 @@ button {
         and Innovative Packaging Solutions.
       </p>
 
-      <a href="#portfolio" class="hero-btn">
+      <a href="#portfolio" class="btn">
         Explore Our Work →
       </a>
 
     </div>
 
-    <!-- ORIGINAL PHOTO -->
+    <!-- PERSONAL PHOTO -->
 
     <div class="hero-photo">
 
       <img
         src="images/govind-original-face-transparent-8k.png"
-        alt="Govind Graphics"
+        alt="Govind Graphics Owner"
       >
 
     </div>
 
-    <!-- GLASS INFORMATION BAR -->
+    <!-- GLASS BAR -->
 
     <div class="hero-stats">
 
-      <div class="hero-stat">
+      <div>
         <strong>Design</strong>
         <span>Creative Artwork</span>
       </div>
 
-      <div class="hero-stat">
+      <div>
         <strong>Print</strong>
         <span>Premium Quality</span>
       </div>
 
-      <div class="hero-stat">
+      <div>
         <strong>Packaging</strong>
         <span>Box Solutions</span>
       </div>
@@ -1005,92 +739,57 @@ button {
 
   </div>
 
-
-  <!-- RIGHT SIDE -->
+  <!-- RIGHT COLUMN -->
 
   <div class="right-column">
 
-    <!-- ANALYTICS -->
+    <div class="panel glass">
 
-    <div class="panel glass fade-in">
+      <h3 class="panel-title">
+        <span class="live-dot"></span>
+        Creative Performance
+      </h3>
 
-      <div class="panel-heading">
-
-        <h3>
-          <span class="live-dot"></span>
-          Creative Performance
-        </h3>
-
-        <span style="font-size:10px;color:#9eaaa2">
-          Overview
-        </span>
-
-      </div>
-
-      <svg class="chart"
-           viewBox="0 0 330 140"
+      <svg class="chart" viewBox="0 0 330 140"
            preserveAspectRatio="none">
 
-        <line class="chart-grid" x1="25" y1="20" x2="320" y2="20"/>
-        <line class="chart-grid" x1="25" y1="55" x2="320" y2="55"/>
-        <line class="chart-grid" x1="25" y1="90" x2="320" y2="90"/>
-        <line class="chart-grid" x1="25" y1="120" x2="320" y2="120"/>
+        <line class="chart-grid" x1="20" y1="20" x2="320" y2="20"/>
+        <line class="chart-grid" x1="20" y1="55" x2="320" y2="55"/>
+        <line class="chart-grid" x1="20" y1="90" x2="320" y2="90"/>
+        <line class="chart-grid" x1="20" y1="120" x2="320" y2="120"/>
 
-        <path class="chart-line-one"
-          d="M25 95 C55 85 65 38 95 55
-             S135 100 165 67
-             S205 25 230 47
-             S270 83 320 30"/>
+        <path class="chart-line"
+          d="M20 100 C55 90 65 40 100 55 S145 95 175 65 S220 25 245 45 S280 80 320 30"/>
 
-        <path class="chart-line-two"
-          d="M25 105 C65 95 80 75 110 83
-             S160 50 185 65
-             S225 100 255 76
-             S285 50 320 60"/>
+        <path class="chart-line2"
+          d="M20 110 C65 95 80 75 110 85 S160 55 190 68 S235 95 265 70 S295 50 320 60"/>
 
         <circle cx="320" cy="30" r="4" fill="#75e2b2"/>
 
-        <text class="chart-label" x="25" y="136">JAN</text>
-        <text class="chart-label" x="95" y="136">FEB</text>
-        <text class="chart-label" x="165" y="136">MAR</text>
-        <text class="chart-label" x="235" y="136">APR</text>
-        <text class="chart-label" x="305" y="136">MAY</text>
+        <text x="20" y="136">JAN</text>
+        <text x="95" y="136">FEB</text>
+        <text x="170" y="136">MAR</text>
+        <text x="245" y="136">APR</text>
+        <text x="305" y="136">MAY</text>
 
       </svg>
 
     </div>
 
+    <div class="panel glass">
 
-    <!-- FEATURED PROJECT -->
+      <h3 class="panel-title">
+        Featured Project
+      </h3>
 
-    <div class="panel glass fade-in">
+      <div class="project">
 
-      <div class="panel-heading">
+        <div class="project-image">📦</div>
 
-        <h3>Featured Project</h3>
-
-        <span style="color:var(--mint);font-size:10px">
-          Portfolio
-        </span>
-
-      </div>
-
-      <div class="project-panel">
-
-        <div class="project-thumb">📦</div>
-
-        <div class="project-info">
-
+        <div>
           <h4>Premium Packaging Design</h4>
-
-          <p>
-            Creative Carton & Box Artwork
-          </p>
-
-          <span class="project-tag">
-            GRAPHIC DESIGN
-          </span>
-
+          <p>Creative Carton & Box Artwork</p>
+          <small>GRAPHIC DESIGN</small>
         </div>
 
       </div>
@@ -1101,66 +800,39 @@ button {
 
 </section>
 
-
 <!-- SERVICES AND ABOUT -->
 
-<section class="bottom-section">
+<section class="lower-grid">
 
-  <div class="content-panel glass" id="services">
+  <div class="section-card glass" id="services">
 
-    <div class="section-heading">
+    <h3 class="section-heading">Our Services</h3>
 
-      <h3>Our Services</h3>
-      <span>Explore Services →</span>
+    <div class="services">
 
-    </div>
-
-    <div class="service-list">
-
-      <div class="service-item">
-
+      <div class="service">
         <div class="service-icon">🎨</div>
-
         <h4>Graphic Design</h4>
-
-        <p>
-          Creative Artwork & Branding
-        </p>
-
+        <p>Creative artwork and branding.</p>
       </div>
 
-      <div class="service-item">
-
+      <div class="service">
         <div class="service-icon">🖨️</div>
-
         <h4>Offset Printing</h4>
-
-        <p>
-          Professional Printing Solutions
-        </p>
-
+        <p>Professional printing solutions.</p>
       </div>
 
-      <div class="service-item">
-
+      <div class="service">
         <div class="service-icon">📦</div>
-
         <h4>Packaging</h4>
-
-        <p>
-          Premium Box & Carton Design
-        </p>
-
+        <p>Premium box and carton design.</p>
       </div>
 
     </div>
 
   </div>
 
-
-  <!-- ABOUT -->
-
-  <div class="content-panel glass about-panel" id="about">
+  <div class="section-card glass about" id="about">
 
     <div class="about-line"></div>
 
@@ -1168,9 +840,8 @@ button {
 
     <p>
       We focus on creative design, professional
-      printing and packaging solutions.
-
-      Every project is crafted with attention
+      printing and premium packaging solutions.
+      Every project is created with attention
       to detail and quality.
     </p>
 
@@ -1178,61 +849,41 @@ button {
 
 </section>
 
-
 <!-- PORTFOLIO -->
 
-<section class="content-panel glass portfolio-panel"
-         id="portfolio">
+<section class="portfolio glass" id="portfolio">
 
-  <div class="section-heading">
-
-    <h3>Our Creative Portfolio</h3>
-
-    <span>Featured Work</span>
-
-  </div>
+  <h3 class="section-heading">
+    Our Creative Portfolio
+  </h3>
 
   <div class="portfolio-grid">
 
-    <div class="portfolio-item">
-
+    <div class="service">
       <div class="service-icon">👟</div>
-
       <h4>Shoe Box Design</h4>
-
       <p>Product Packaging</p>
-
     </div>
 
-    <div class="portfolio-item">
-
+    <div class="service">
       <div class="service-icon">📘</div>
-
       <h4>Printing Artwork</h4>
-
       <p>Offset Printing</p>
-
     </div>
 
-    <div class="portfolio-item">
-
+    <div class="service">
       <div class="service-icon">✦</div>
-
       <h4>Brand Identity</h4>
-
       <p>Creative Graphics</p>
-
     </div>
 
   </div>
 
 </section>
 
-
 <!-- CONTACT -->
 
-<section class="content-panel glass contact-panel"
-         id="contact">
+<section class="contact glass" id="contact">
 
   <h2>Let's Create Something Amazing.</h2>
 
@@ -1241,39 +892,30 @@ button {
     Let's work together.
   </p>
 
-  <a href="mailto:your-email@example.com"
-     class="hero-btn">
-
+  <a href="mailto:your-email@example.com" class="btn">
     Contact Govind Graphics →
-
   </a>
 
 </section>
 
-
 <!-- FOOTER -->
 
 <footer class="footer">
-
   © <span id="year"></span>
   GOVIND GRAPHICS. All Rights Reserved.
-
 </footer>
 
 </main>
-
 </div>
-
 
 <script>
 
-/* AUTOMATIC YEAR */
+/* AUTOMATIC COPYRIGHT YEAR */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-
-/* SIDEBAR ACTIVE STATE */
+/* SIDEBAR ACTIVE LINK */
 
 document.querySelectorAll(".side-link").forEach(link => {
 
